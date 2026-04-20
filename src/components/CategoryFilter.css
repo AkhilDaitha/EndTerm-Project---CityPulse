@@ -1,0 +1,38 @@
+.category-filter {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 32px;
+}
+
+.cat-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 18px;
+  border: 1px solid var(--border-color, rgba(255, 255, 255, 0.08));
+  border-radius: 10px;
+  background: var(--card-bg, rgba(255, 255, 255, 0.03));
+  color: var(--text-muted, rgba(255, 255, 255, 0.55));
+  font-size: 0.88rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  font-family: inherit;
+}
+
+.cat-btn:hover {
+  background: var(--accent-bg, rgba(255, 255, 255, 0.07));
+  color: var(--text-primary, rgba(255, 255, 255, 0.85));
+}
+
+.cat-btn.active {
+  background: rgba(96, 165, 250, 0.12);
+  border-color: rgba(96, 165, 250, 0.35);
+  color: var(--text-primary, #fff);
+}
+
+.cat-icon {
+  font-size: 1rem;
+}

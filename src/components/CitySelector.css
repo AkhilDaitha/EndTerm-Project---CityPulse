@@ -1,0 +1,63 @@
+.city-selector {
+  text-align: center;
+  margin-bottom: 36px;
+}
+
+.selector-title {
+  font-size: 1.05rem;
+  font-weight: 500;
+  color: var(--text-muted, rgba(255, 255, 255, 0.5));
+  margin-bottom: 16px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.city-pills {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.city-pill {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 22px;
+  border: 1px solid var(--border-color, rgba(255, 255, 255, 0.1));
+  border-radius: 50px;
+  background: var(--card-bg, rgba(255, 255, 255, 0.04));
+  color: var(--text-secondary, rgba(255, 255, 255, 0.7));
+  font-size: 0.95rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-family: inherit;
+}
+
+.city-pill:hover {
+  background: var(--accent-bg, rgba(255, 255, 255, 0.08));
+  border-color: var(--accent-border, rgba(167, 139, 250, 0.3));
+  color: var(--text-primary, #fff);
+  transform: translateY(-1px);
+}
+
+.city-pill.active {
+  background: var(--accent-bg-hover, rgba(167, 139, 250, 0.15));
+  border-color: rgba(167, 139, 250, 0.5);
+  color: var(--text-primary, #fff);
+  box-shadow: 0 0 20px rgba(167, 139, 250, 0.15);
+}
+
+.pill-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--text-muted, rgba(255, 255, 255, 0.2));
+  transition: all 0.3s ease;
+}
+
+.city-pill.active .pill-dot {
+  background: var(--accent-primary, #a78bfa);
+  box-shadow: 0 0 8px rgba(167, 139, 250, 0.6);
+}

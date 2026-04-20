@@ -1,0 +1,303 @@
+.event-card {
+  background: var(--card-bg, rgba(255, 255, 255, 0.04));
+  border: 1px solid var(--border-color, rgba(255, 255, 255, 0.07));
+  border-radius: 16px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.event-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--accent-primary, #a78bfa), transparent);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.event-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--border-hover, rgba(255, 255, 255, 0.12));
+  box-shadow: 0 12px 40px var(--shadow-card, rgba(0, 0, 0, 0.3));
+}
+
+.event-card:hover::before {
+  opacity: 1;
+}
+
+.event-card.unavailable {
+  opacity: 0.6;
+}
+
+.event-card.unavailable:hover {
+  transform: none;
+}
+
+.card-top-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.card-emoji {
+  font-size: 2.4rem;
+}
+
+.card-heart {
+  background: none;
+  border: none;
+  font-size: 1.25rem;
+  cursor: pointer;
+  transition: transform 0.2s;
+  padding: 2px;
+  line-height: 1;
+}
+
+.card-heart:hover {
+  transform: scale(1.2);
+}
+
+.card-heart.active {
+  animation: heartPop 0.3s ease;
+}
+
+@keyframes heartPop {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.35); }
+  100% { transform: scale(1); }
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.card-category {
+  padding: 3px 10px;
+  border-radius: 6px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+}
+
+.card-badge {
+  padding: 3px 10px;
+  border-radius: 6px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.badge-unavailable {
+  background: rgba(239, 68, 68, 0.15);
+  color: #fca5a5;
+  border: 1px solid rgba(239, 68, 68, 0.3);
+}
+
+.badge-urgent {
+  background: rgba(251, 146, 60, 0.15);
+  color: #fdba74;
+  border: 1px solid rgba(251, 146, 60, 0.3);
+  text-transform: none;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+
+.event-card.low-seats {
+  border-color: rgba(251, 146, 60, 0.2);
+}
+
+.event-card.low-seats::before {
+  background: linear-gradient(90deg, transparent, rgba(251, 146, 60, 0.4), transparent);
+  opacity: 1;
+}
+
+/* Seats + Weather info row */
+.card-info-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 2px;
+}
+
+.seats-tag {
+  font-size: 0.75rem;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: var(--accent-bg, rgba(167, 139, 250, 0.08));
+  color: var(--accent-primary, #a78bfa);
+  font-weight: 500;
+}
+
+.seats-tag.urgent {
+  background: rgba(251, 146, 60, 0.12);
+  color: #fdba74;
+  font-weight: 600;
+}
+
+.weather-tag {
+  font-size: 0.72rem;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: var(--meta-bg, rgba(255, 255, 255, 0.04));
+  color: var(--text-muted, rgba(255, 255, 255, 0.45));
+}
+
+.card-title {
+  font-size: 1.15rem;
+  font-weight: 650;
+  color: var(--text-primary, #fff);
+  margin: 0;
+  line-height: 1.3;
+}
+
+.card-desc {
+  color: var(--text-secondary, rgba(255, 255, 255, 0.5));
+  font-size: 0.85rem;
+  line-height: 1.55;
+  margin: 0;
+  flex-grow: 1;
+}
+
+.card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.meta-item {
+  font-size: 0.78rem;
+  color: var(--text-muted, rgba(255, 255, 255, 0.45));
+  background: var(--meta-bg, rgba(255, 255, 255, 0.04));
+  padding: 4px 10px;
+  border-radius: 6px;
+}
+
+/* Countdown styles */
+.countdown {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background: var(--accent-bg, rgba(167, 139, 250, 0.08));
+  border: 1px solid rgba(167, 139, 250, 0.15);
+  border-radius: 10px;
+  padding: 10px 14px;
+  margin-top: 4px;
+}
+
+.expired-countdown {
+  color: rgba(252, 165, 165, 0.8);
+  font-size: 0.82rem;
+  font-weight: 500;
+  background: rgba(239, 68, 68, 0.08);
+  border-color: rgba(239, 68, 68, 0.15);
+}
+
+.countdown-unit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 36px;
+}
+
+.countdown-num {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--accent-primary, #c4b5fd);
+  font-variant-numeric: tabular-nums;
+}
+
+.countdown-label {
+  font-size: 0.6rem;
+  color: var(--text-muted, rgba(255, 255, 255, 0.35));
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.countdown-sep {
+  color: rgba(167, 139, 250, 0.4);
+  font-weight: 700;
+  font-size: 1rem;
+  margin-top: -10px;
+}
+
+/* Card footer buttons */
+.card-footer {
+  margin-top: 4px;
+}
+
+.btn-book,
+.btn-booked,
+.btn-disabled {
+  width: 100%;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 10px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  font-family: inherit;
+}
+
+.btn-book {
+  background: linear-gradient(135deg, #7c3aed, #6366f1);
+  color: #fff;
+}
+
+.btn-book:hover {
+  background: linear-gradient(135deg, #8b5cf6, #818cf8);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 16px rgba(124, 58, 237, 0.35);
+}
+
+.btn-booked {
+  background: rgba(52, 211, 153, 0.12);
+  color: #6ee7b7;
+  border: 1px solid rgba(52, 211, 153, 0.25);
+  cursor: default;
+}
+
+.btn-disabled {
+  background: var(--meta-bg, rgba(255, 255, 255, 0.05));
+  color: var(--text-muted, rgba(255, 255, 255, 0.3));
+  cursor: not-allowed;
+}
+
+/* Cancel button for booking page */
+.btn-cancel {
+  width: 100%;
+  padding: 10px 20px;
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  border-radius: 10px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  font-family: inherit;
+  background: rgba(239, 68, 68, 0.08);
+  color: #fca5a5;
+  margin-top: 6px;
+}
+
+.btn-cancel:hover {
+  background: rgba(239, 68, 68, 0.18);
+  border-color: rgba(239, 68, 68, 0.5);
+}

@@ -1,0 +1,17 @@
+.favourites-page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 24px 60px;
+}
+
+.empty-favourites {
+  text-align: center;
+  padding: 80px 20px;
+  color: var(--text-muted, rgba(255, 255, 255, 0.35));
+}
+
+.empty-favourites .empty-emoji {
+  font-size: 3rem;
+  display: block;
+  margin-bottom: 16px;
+}
